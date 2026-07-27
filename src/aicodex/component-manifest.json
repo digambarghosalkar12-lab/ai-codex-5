@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "application_version": "6.0.0.dev0",
+  "service_api_version": 1,
+  "profiles": {
+    "efficient": {
+      "minimum_memory_gb": 16,
+      "coding_model": "qwen2.5-coder:14b",
+      "fallback_models": [],
+      "capabilities": {
+        "strength": 1,
+        "context_chars": 40000,
+        "best_for": ["ask", "small fixes", "single-file work"]
+      },
+      "optional_models": ["qwen2.5vl:7b", "nomic-embed-text"]
+    },
+    "balanced": {
+      "minimum_memory_gb": 24,
+      "coding_model": "hf.co/unsloth/Qwen3-Coder-Next-GGUF:UD-Q2_K_XL",
+      "fallback_models": ["qwen3-coder:30b"],
+      "capabilities": {
+        "strength": 2,
+        "context_chars": 100000,
+        "best_for": ["planning", "multi-file changes", "debugging"]
+      },
+      "optional_models": ["qwen2.5vl:7b", "nomic-embed-text"]
+    },
+    "maximum": {
+      "minimum_memory_gb": 48,
+      "coding_model": "hf.co/unsloth/Qwen3-Coder-Next-GGUF:UD-Q4_K_M",
+      "fallback_models": ["qwen3-coder:30b", "qwen3.6:latest"],
+      "capabilities": {
+        "strength": 3,
+        "context_chars": 160000,
+        "best_for": ["architecture", "security", "large refactors"]
+      },
+      "optional_models": ["qwen2.5vl:7b", "nomic-embed-text"]
+    }
+  }
+}

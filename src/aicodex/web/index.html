@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Codex</title>
+    <link rel="stylesheet" href="/app.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">A</span>
+          <span>AI Codex</span>
+        </div>
+        <div class="project-chip">
+          <span class="status-dot"></span>
+          <span id="project-name">Opening project…</span>
+        </div>
+        <button class="quiet-button" id="health-button" type="button">Checking setup…</button>
+      </header>
+
+      <section class="workspace">
+        <aside class="rail" aria-label="Task navigation">
+          <button class="new-task" id="new-task" type="button">New task</button>
+          <nav>
+            <button class="nav-item active" type="button">Task</button>
+            <button class="nav-item" id="changes-tab" type="button">Changes <span id="change-count">0</span></button>
+            <button class="nav-item" id="activity-tab" type="button">Activity</button>
+          </nav>
+          <div class="project-summary">
+            <p class="eyebrow">PROJECT</p>
+            <strong id="project-path">—</strong>
+            <p id="project-stack">Inspecting repository…</p>
+          </div>
+        </aside>
+
+        <section class="task-panel">
+          <div class="welcome">
+            <p class="eyebrow">LOCAL CODING AGENT</p>
+            <h1>What should we work on?</h1>
+            <p>AI Codex will inspect this project, keep changes scoped, and show evidence before calling the task complete.</p>
+          </div>
+
+          <form class="composer" id="task-form">
+            <label class="sr-only" for="objective">Task objective</label>
+            <textarea id="objective" rows="5" placeholder="Fix the failing tests, add a feature, or explain how this project works…" required></textarea>
+            <div class="composer-footer">
+              <fieldset class="mode-picker">
+                <legend class="sr-only">Working mode</legend>
+                <label><input type="radio" name="mode" value="ask"><span>Ask</span></label>
+                <label><input type="radio" name="mode" value="plan"><span>Plan</span></label>
+                <label><input type="radio" name="mode" value="code" checked><span>Code</span></label>
+              </fieldset>
+              <button class="run-button" type="submit">Start task</button>
+            </div>
+          </form>
+
+          <div class="task-state" id="task-state" hidden>
+            <div>
+              <span class="pulse"></span>
+              <strong id="task-title">Task queued</strong>
+            </div>
+            <p id="task-detail"></p>
+          </div>
+
+          <footer class="trust-row">
+            <span>Runs locally</span>
+            <span>Project-scoped access</span>
+            <span>Changes remain reviewable</span>
+          </footer>
+        </section>
+
+        <aside class="context-panel">
+          <p class="eyebrow">TASK CONTEXT</p>
+          <div class="context-card">
+            <span>Mode</span>
+            <strong id="current-mode">Code</strong>
+          </div>
+          <div class="context-card">
+            <span>Git status</span>
+            <strong id="git-status">Checking…</strong>
+          </div>
+          <div class="context-card">
+            <span>Validation</span>
+            <strong id="test-command">Detecting…</strong>
+          </div>
+          <div class="context-card muted">
+            <span>Model profile</span>
+            <strong>Balanced</strong>
+            <small>Managed automatically</small>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
+
